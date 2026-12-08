@@ -2,16 +2,14 @@
 @use "sass:map";
 
 // --- Variables ---
-// ❌ TODO [Step 3-1]: 文字色が薄すぎてコントラスト比（4.5:1）を満たしていません！
-// $color-text を #334155 に、$color-muted を #475569 に濃くして視認性を確保しよう！
-$color-text: #94a3b8;
-$color-muted: #cbd5e1;
+// [Step 3-1] すべての文字色・アクセント色のコントラスト比を 4.5:1 以上（AA準拠）に設定
+$color-text: #334155;
+$color-muted: #475569;
 $color-base: #f8fafc;
 $color-white: #ffffff;
 $color-main: #0f766e;
 $color-dark: #0f172a;
-// ❌ TODO [Step 3-1]: 薄いピンク寄りのアクセントは白文字・白背景とのコントラスト不足！ #b45309 等に濃くしよう
-$color-accent: #f59e0b;
+$color-accent: #b45309;
 $color-border: #cbd5e1;
 
 $font-size-base: 16;
@@ -45,8 +43,19 @@ $breakpoints: (
 // =================================================================
 //  Base & Focus
 // =================================================================
-// TODO [Step 4-1]: 固定ヘッダーの下にフォーカスやアンカーが隠れないよう、html に scroll-padding-top、
-// フォーカス可能要素に scroll-margin-top を設定しよう！
+// [Step 4-1] WCAG 2.2: 固定ヘッダーの下にフォーカスやアンカーが隠れないようにする
+html {
+  scroll-padding-top: rem(96);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+summary {
+  scroll-margin-top: rem(96);
+}
 
 body {
   background-color: $color-base;
@@ -62,15 +71,45 @@ img {
   vertical-align: middle;
 }
 
-// ❌ TODO [Step 4-1]: outline: none; のせいでキーボード操作時にフォーカスが一切見えません！
-// これを削除し、:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; } に書き換えよう！
-*:focus {
-  outline: none;
+// [Step 4-1] キーボード操作時のみ（:focus-visible）視認性の高いフォーカスリングを表示
+:focus-visible {
+  outline: 3px solid $color-main;
+  outline-offset: 2px;
 }
 
-// TODO [Step 2-2]: .visually-hidden クラスをここに追加しよう
+// [Step 2-2] スクリーンリーダー専用テキスト（視覚的には隠す）
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
-// TODO [Step 4-2]: .skip-link のスタイルをここに追加しよう
+// [Step 4-2] スキップリンク（Tabフォーカス時のみ画面左上に表示）
+.skip-link {
+  position: fixed;
+  top: rem(16);
+  left: rem(16);
+  z-index: 9999;
+  padding: rem(12) rem(20);
+  border-radius: rem(6);
+  background-color: $color-dark;
+  color: $color-white;
+  font-weight: bold;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+
+  &:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid #facc15;
+    outline-offset: 2px;
+  }
+}
 
 // =================================================================
 //  Header & Hamburger
@@ -227,12 +266,19 @@ img {
   border: 1px solid $color-border;
   border-radius: rem(12);
   background-color: $color-white;
-
-  // TODO [Step 3-2]: @media (prefers-reduced-motion: reduce) で動きを抑制する配慮を追加しよう
   transition: transform 0.3s ease;
 
   &:hover {
     transform: translateY(-4px);
+  }
+
+  // [Step 3-2] OSで「動きを減らす」設定がオンの場合はアニメーションを無効化
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 
   &__pic img {
@@ -254,6 +300,7 @@ img {
     color: $color-muted;
     font-size: rem(12);
     font-weight: bold;
+    text-transform: uppercase;
   }
 
   &__title {
@@ -309,7 +356,7 @@ img {
     border: 1px solid #fecaca;
     border-radius: rem(8);
     background-color: #fef2f2;
-    color: #dc2626;
+    color: #b91c1c;
     font-weight: bold;
     text-align: center;
   }
@@ -345,22 +392,18 @@ img {
     overflow: hidden;
   }
 
+  // [Step 6-1] <summary> のデフォルトスタイル
   &__question {
     padding: rem(18) rem(24);
     color: $color-dark;
     font-weight: bold;
     cursor: pointer;
+    list-style: revert;
   }
 
   &__answer {
-    display: none;
-    padding: 0 rem(24) rem(20);
+    padding: rem(16) rem(24) rem(20);
     border-top: 1px solid $color-base;
-    padding-top: rem(16);
-  }
-
-  &__item.is-open &__answer {
-    display: block;
   }
 }
 
@@ -412,7 +455,7 @@ img {
 
   &__hint {
     font-size: rem(13);
-    color: $color-text;
+    color: $color-muted;
   }
 }
 
