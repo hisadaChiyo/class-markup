@@ -21,14 +21,15 @@
         <h1 class="header__logo">
           <a href="./index.html">
             <!-- TODO [Step 2-1]: リンク内の画像なので、altに「MORI LIBRARY ホームへ」を指定しよう -->
-            <img src="./images/logo.svg" width="210" height="36" />
+            <img src="./images/logo.svg" width="210" height="36"
+            alt="MORI LIBRARY ホームへ"/>
           </a>
         </h1>
 
         <!-- TODO [Step 1-2 & 6-2]: <div> ではなく <button type="button"> に変更し、aria-label / aria-controls / aria-expanded を付けよう -->
-        <div class="hamburger" id="js-hamburger">
+        <button type="button" class="hamburger" id="js-hamburger">
           <span class="hamburger__line"></span>
-        </div>
+        <button>
 
         <!-- TODO [Step 6-2]: <nav> に aria-label="メインメニュー" を付けよう -->
         <nav class="gnav" id="global-nav">
@@ -57,7 +58,7 @@
         <div class="hero__inner">
           <div class="hero__visual">
             <!-- TODO [Step 2-1]: 画像の意味が伝わる alt 属性を設定しよう -->
-            <img src="./images/pic_hero.webp" width="1200" height="520" />
+            <img src="./images/pic_hero.webp" width="1200" height="520" alt="緑と光に包まれたMORI LIBRARYの閲覧スペース"/>
           </div>
           <div class="hero__body intro intro--center">
             <!-- TODO [Step 2-2 (4-4 ②)]: HTMLに直接大文字（NEWS / COMMUNITY）と書かず、自然な表記にしてCSSの text-transform: uppercase; にしよう -->
@@ -70,7 +71,7 @@
             <img
               class="intro__deco"
               src="./images/deco_line.svg"
-              alt="飾り線"
+              alt=""
               width="120"
               height="8"
             />
