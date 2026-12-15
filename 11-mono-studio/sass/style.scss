@@ -18,8 +18,8 @@ $color-bg: #ffffff;
 // Typography
 $font-size-base: 16;
 $font-family-gothic:
-  "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
-  "Yu Gothic", Meiryo, sans-serif;
+  Helvetica, "Hiragino Kaku Gothic ProN", Arial, "Hiragino Sans", "Yu Gothic",
+  Meiryo, sans-serif;
 $font-family-mincho:
   "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho",
   serif;
@@ -76,10 +76,57 @@ $breakpoints: (
   margin-right: auto;
 }
 
+@mixin head() {
+  &__label {
+    color: $color-accent;
+    font-size: rem(12);
+    font-weight: bold;
+  }
+  &__title {
+    color: $color-main;
+    font-size: rem(40);
+    font-weight: bold;
+  }
+}
+
 .body {
   color: $color-text;
   font-size: rem(16);
 }
 .hero {
-  background-image: url(images/bg_hero.png);
+  background-image: url(../images/bg_hero.png);
+  background-repeat: no-repeat;
+  padding: rem(270) rem(356) rem(250);
+  &__title {
+    color: $color-bg;
+    font-family: $font-family-gothic;
+    font-size: rem(64);
+    text-align: center;
+    font-weight: bold;
+  }
+  &__future {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba($color-bg, 0.25);
+  }
+}
+.works {
+  &inner {
+    @include inner();
+  }
+  &__label {
+    color: $color-accent;
+    font-size: rem(12);
+    font-weight: bold;
+  }
+  &__title {
+    color: $color-main;
+    font-size: rem(40);
+    font-weight: bold;
+  }
+  &__link {
+    display: inline-block;
+    border-radius: 1 solid $color-main;
+    padding: rem(14) rem(24);
+    color: $color-main;
+  }
 }
