@@ -1,3 +1,4 @@
+@charset "UTF-8";
 *,
 *::before,
 *::after {
@@ -428,6 +429,12 @@ code {
   position: relative;
   z-index: 2;
 }
+@media (width >= 700px) {
+  .protrude__visual {
+    margin-top: -8.75rem;
+    margin-bottom: -8.75rem;
+  }
+}
 .protrude__visual img {
   width: 100%;
 }
@@ -455,6 +462,10 @@ code {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   margin-top: 1rem;
+  width: 90%;
+  margin: -3rem auto 0;
+  position: relative;
+  z-index: 2; /*z-indexはpositionと一緒に指定*/
 }
 .overlap-card h3 {
   color: #0f172a;
@@ -465,6 +476,7 @@ code {
 
 .half-bg {
   padding: 4.5rem 0;
+  background: linear-gradient(to bottom, #f0f 0%, #f0f 50%, #f66600 50%, #f66600 100%);
 }
 .half-bg__inner {
   max-width: 1200px;
@@ -524,6 +536,13 @@ code {
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
+@media (width >= 700px) {
+  .floating__stage {
+    display: block;
+    position: relative;
+    aspect-ratio: 672/320;
+  }
+}
 .floating__card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -531,6 +550,28 @@ code {
 }
 .floating__card img {
   width: 100%;
+}
+@media (width >= 700px) {
+  .floating__card {
+    position: absolute;
+    width: 44%;
+  }
+  .floating__card:nth-child(1) {
+    top: 6%;
+    left: 2%;
+  }
+  .floating__card:nth-child(2) {
+    top: 0%;
+    right: 4%;
+  }
+  .floating__card:nth-child(3) {
+    bottom: 4%;
+    left: 14%;
+  }
+  .floating__card:nth-child(4) {
+    bottom: 10%;
+    right: 0%;
+  }
 }
 
 .clip-sec {
@@ -591,6 +632,13 @@ code {
 @media (width >= 700px) {
   .split-sticky {
     grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+}
+@media (width >= 700px) {
+  .split-sticky__side {
+    position: sticky;
+    top: 6.25rem;
   }
 }
 .split-sticky__main {
@@ -678,6 +726,10 @@ code {
   line-height: 1.2;
   margin-bottom: 0.75rem;
   color: #0f172a;
+  background: linear-gradient(90deg, #2563eb, #ec4899);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
 }
 
 .outline-text {
@@ -685,6 +737,8 @@ code {
   font-weight: 900;
   line-height: 1.2;
   color: #0f172a;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.25);
 }
 
 .vertical-title {
