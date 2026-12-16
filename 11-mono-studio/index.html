@@ -11,21 +11,30 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <header class="header"></header>
+    <header class="header">
+      <div class="header__inner">
+        <img src="./images/logo.svg" alt="ロゴ" />
+        <nav class="gnav">
+          <li>Home</li>
+          <li>About</li>
+        </nav>
+      </div>
+    </header>
     <main class="main">
       <section class="hero">
         <div class="hero__inner">
-          <h2 class="hero__title">
+          <h1 class="hero__title">
             DESIGN THE<span class="hero__future">FUTURE</span> WITH CLARITY.
-          </h2>
+          </h1>
         </div>
       </section>
       <section class="works">
         <div class="works__inner">
-          <div class="works__saide">
+          <div class="works__split-sticky">
+            <div class="works__saide">
               <div class="works__head">
                 <p class="works__label">SELECTED WORKS</p>
-                <h3 class="works__title">空間と体験を 形にする制作実績</h3>
+                <h2 class="works__title">空間と体験を 形にする制作実績</h2>
                 <p class="works__text">
                   Webサイト設計からブランドアイデンティティまで、クライアントの課
                   題に寄り添ったプロジェクトをご紹介します。
@@ -34,12 +43,68 @@
               <a class="works__link" hare="#">スタジオについて</a>
             </div>
             <div class="works__item card">
-              <img src="./images/pic_works01.png" alt="">
+              <img src="./images/pic_works01.png" alt="" />
               <p class="card__label">01 / BRANDING & WEB</p>
+              <h3 class="card__title">KOMA ARCHITECTURE 公式サイト</h3>
+              <p class="card__text">
+                建築設計事務所のポートフォリオサイト。静謐な余白と縦書きタイポグラフィで空間美を表現しました。
+              </p>
+            </div>
+            <div class="works__item card">
+              <img src="./images/pic_works02.png" alt="" />
+              <p class="card__label">02 / UI DESIGN</p>
+              <h3 class="card__title">LUMEN ROASTERS オンラインストア</h3>
+              <p class="card__text">
+                自家焙煎コーヒーのECプラットフォーム。直感的な豆の絞り込みUIを設計しました。
+              </p>
+            </div>
+            <div class="works__item card">
+              <img src="./images/pic_works03.png" alt="" />
+              <p class="card__label">03 / ART DIRECTION</p>
+              <h3 class="card__title">AXIS EXHIBITION 2026 特設サイト</h3>
+              <p class="card__text">
+                現代アート展の告知サイト。大判ビジュアルと滑らかなスクロール体験を構築しました。
+              </p>
             </div>
           </div>
         </div>
-
+      </section>
+      <section class="capaabilities">
+        <div class="capaabilities__inner">
+          <div class="capaabilities__head">
+            <p class="capaabilities__label">OUR CAPABILITIES</p>
+            <h1 class="capaabilities__title">提供領域とアプローチ</h1>
+            <p class="capaabilities__text">
+              戦略立案からデザイン実装まで、一気通貫でプロジェクトを推進します。
+            </p>
+          </div>
+          <ul class="capaabilities__stage bento">
+            <li class="bento__item">
+              <h3 class="bento__title">Frontend Engineering</h3>
+              <p class="bento__text">
+                保守性の高いCSS設計とモダンなレイアウト実装。
+              </p>
+            </li>
+            <li class="bento__item">
+              <h3 class="bento__title">Frontend Engineering</h3>
+              <p class="bento__text">
+                保守性の高いCSS設計とモダンなレイアウト実装。
+              </p>
+            </li>
+            <li class="bento__item .bento__item--toll">
+              <h3 class="bento__title">Frontend Engineering</h3>
+              <p class="bento__text">
+                保守性の高いCSS設計とモダンなレイアウト実装。
+              </p>
+            </li>
+            <li class="bento__item .bento__item--wede">
+              <h3 class="bento__title">Frontend Engineering</h3>
+              <p class="bento__text">
+                保守性の高いCSS設計とモダンなレイアウト実装。
+              </p>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
     <footer class="footer"></footer>

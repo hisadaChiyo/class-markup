@@ -8,6 +8,12 @@
   background-repeat: no-repeat;
   padding: 16.875rem 22.25rem 15.625rem;
 }
+.hero__inner {
+  max-width: 1200;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
 .hero__title {
   color: #ffffff;
   font-family: Helvetica, "Hiragino Kaku Gothic ProN", Arial, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
@@ -20,7 +26,12 @@
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
 }
 
-.worksinner {
+.works {
+  padding-top: 4.3125rem;
+  display: grid;
+  gap: 2.5rem;
+}
+.works__inner {
   max-width: 1200;
   width: 88%;
   margin-left: auto;
@@ -40,5 +51,67 @@
   display: inline-block;
   border-radius: 1 solid #0f172a;
   padding: 0.875rem 1.5rem;
+  color: #0f172a;
+}
+.works__saide {
+  position: sticky;
+  top: 6.25rem;
+}
+.works__split-sticky {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.card {
+  padding: 1.5rem 1.5rem;
+  border-radius: 1 solid #0f172a;
+}
+.card__label {
+  color: #2563eb;
+  background-color: #f1f5f9;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: bold;
+}
+.card__title {
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.capaabilities__inner {
+  max-width: 1200;
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.capaabilities {
+  margin-top: 6rem;
+  background-color: #f1f5f9;
+}
+.capaabilities__head {
+  text-align: center;
+}
+.capaabilities__label {
+  padding-top: 6rem;
+  color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.capaabilities__title {
+  color: #0f172a;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.bento__item {
+  gap: 1.25rem;
+  width: clamp(140px, 24%, 280px);
+  background-color: #ffffff;
+}
+.bento__title {
+  font-weight: bold;
+  font-size: 1.25rem;
   color: #0f172a;
 }/*# sourceMappingURL=style.css.map */
